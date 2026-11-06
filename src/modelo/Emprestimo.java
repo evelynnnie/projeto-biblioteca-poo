@@ -32,6 +32,12 @@ public class Emprestimo {
 		return dataPrevista;
 	}
 	
-	
+	@Override
+	public String toString() {
+		return "Usuário: " + usuario.getNome() + " (Matrícula: " + usuario.getMatricula() + ")" +
+				" | Item: " + itemAcervo.getTitulo() +
+				" | Retirada: " + dataRetirada + 
+				" | Devolução Prevista: " + dataPrevista;
+	}
 
 }

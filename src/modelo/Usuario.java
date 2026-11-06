@@ -6,6 +6,12 @@ public class Usuario {
 	private final int matricula;
 	private final TipoUsuario tipoUsuario;
 	
+	public Usuario(String nome, int matricula, TipoUsuario tipoUsuario) {
+		this.nome = nome;
+		this.matricula = matricula;
+		this.tipoUsuario = tipoUsuario;
+	}
+	
 	public String getNome() {
 		return nome;
 	}
@@ -22,10 +28,10 @@ public class Usuario {
 		return tipoUsuario;
 	}
 
-	public Usuario(String nome, int matricula, TipoUsuario tipoUsuario) {
-		this.nome = nome;
-		this.matricula = matricula;
-		this.tipoUsuario = tipoUsuario;
+	@Override
+	public String toString() {
+		return "Matrícula: " + matricula + " | Nome: " + nome +
+				" | Perfil: " + tipoUsuario + " (Limite: " + tipoUsuario.getLimiteEmprestimos() + " itens)";
 	}
 
 }
