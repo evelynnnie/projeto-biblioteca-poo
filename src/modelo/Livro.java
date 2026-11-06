@@ -13,9 +13,25 @@ public class Livro extends ItemAcervo{
 	}
 
 
-
+	@Override
 	public int prazoDias() {
 		return 14;
+	}
+	
+	
+	public String getAutor() {
+		return autor;
+	}
+
+
+	public String getIsbn() {
+		return isbn;
+	}
+
+
+	@Override
+	public String toString() {
+		return super.toString() + " | Autor: " + autor + " | ISBN: " + isbn + " | Prazo: " + prazoDias() + " dias";
 	}
 	
 }
