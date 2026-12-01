@@ -20,15 +20,26 @@ public class Biblioteca {
     }
 
     public void cadastrarItem(ItemAcervo item) {
-        if (item != null) {
-            this.itens.add(item);
+        if (item == null) return;
+        
+        for(ItemAcervo i : itens) {
+        	if(i.getCodigo() == item.getCodigo()) {
+        		throw new RuntimeException("Já existe um item cadastrado com o código " + item.getCodigo() + "!");
+        	}
         }
+        this.itens.add(item);
     }
 
     public void cadastrarUsuario(Usuario usuario) {
-        if (usuario != null) {
-            this.usuarios.add(usuario);
+        if (usuario == null) return;
+
+        for (Usuario u : usuarios) {
+            if (u.getMatricula() == usuario.getMatricula()) {
+                throw new RuntimeException("Já existe um usuário cadastrado com a matrícula " + usuario.getMatricula() + "!");
+            }
         }
+
+        this.usuarios.add(usuario);
     }
 
     public ItemAcervo buscarItemPorCodigo(int codigo) {
